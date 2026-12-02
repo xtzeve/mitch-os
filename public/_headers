@@ -24,3 +24,10 @@
 
 /foerdermittel-insights.html
   X-Robots-Tag: noindex, nofollow
+
+# Spring CC accounts — static HTML, keep out of search.
+/spring_cc
+  X-Robots-Tag: noindex, nofollow
+
+/spring_cc.html
+  X-Robots-Tag: noindex, nofollow

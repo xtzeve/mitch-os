@@ -9,6 +9,7 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as Spring_ccRouteImport } from './routes/spring_cc'
 import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
 import { Route as PatrickkrellRouteImport } from './routes/patrickkrell'
 import { Route as LegalNoticeRouteImport } from './routes/legal-notice'
@@ -33,6 +34,11 @@ import { Route as AdminCampaignsIndexRouteImport } from './routes/admin/campaign
 import { Route as AdminPagesNewRouteImport } from './routes/admin/pages/new'
 import { Route as AdminPagesPageIdRouteImport } from './routes/admin/pages/$pageId'
 
+const Spring_ccRoute = Spring_ccRouteImport.update({
+  id: '/spring_cc',
+  path: '/spring_cc',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PrivacyPolicyRoute = PrivacyPolicyRouteImport.update({
   id: '/privacy-policy',
   path: '/privacy-policy',
@@ -160,6 +166,7 @@ export interface FileRoutesByFullPath {
   '/legal-notice': typeof LegalNoticeRoute
   '/patrickkrell': typeof PatrickkrellRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
+  '/spring_cc': typeof Spring_ccRoute
   '/admin/login': typeof AdminLoginRoute
   '/api/visit': typeof ApiVisitRoute
   '/de/$slug': typeof DeSlugRoute
@@ -184,6 +191,7 @@ export interface FileRoutesByTo {
   '/legal-notice': typeof LegalNoticeRoute
   '/patrickkrell': typeof PatrickkrellRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
+  '/spring_cc': typeof Spring_ccRoute
   '/admin/login': typeof AdminLoginRoute
   '/api/visit': typeof ApiVisitRoute
   '/de/$slug': typeof DeSlugRoute
@@ -210,6 +218,7 @@ export interface FileRoutesById {
   '/legal-notice': typeof LegalNoticeRoute
   '/patrickkrell': typeof PatrickkrellRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
+  '/spring_cc': typeof Spring_ccRoute
   '/admin/login': typeof AdminLoginRoute
   '/api/visit': typeof ApiVisitRoute
   '/de/$slug': typeof DeSlugRoute
@@ -237,6 +246,7 @@ export interface FileRouteTypes {
     | '/legal-notice'
     | '/patrickkrell'
     | '/privacy-policy'
+    | '/spring_cc'
     | '/admin/login'
     | '/api/visit'
     | '/de/$slug'
@@ -261,6 +271,7 @@ export interface FileRouteTypes {
     | '/legal-notice'
     | '/patrickkrell'
     | '/privacy-policy'
+    | '/spring_cc'
     | '/admin/login'
     | '/api/visit'
     | '/de/$slug'
@@ -286,6 +297,7 @@ export interface FileRouteTypes {
     | '/legal-notice'
     | '/patrickkrell'
     | '/privacy-policy'
+    | '/spring_cc'
     | '/admin/login'
     | '/api/visit'
     | '/de/$slug'
@@ -312,6 +324,7 @@ export interface RootRouteChildren {
   LegalNoticeRoute: typeof LegalNoticeRoute
   PatrickkrellRoute: typeof PatrickkrellRoute
   PrivacyPolicyRoute: typeof PrivacyPolicyRoute
+  Spring_ccRoute: typeof Spring_ccRoute
   ApiVisitRoute: typeof ApiVisitRoute
   DeSlugRoute: typeof DeSlugRoute
   DeIntroRoute: typeof DeIntroRoute
@@ -320,6 +333,13 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/spring_cc': {
+      id: '/spring_cc'
+      path: '/spring_cc'
+      fullPath: '/spring_cc'
+      preLoaderRoute: typeof Spring_ccRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/privacy-policy': {
       id: '/privacy-policy'
       path: '/privacy-policy'
@@ -523,6 +543,7 @@ const rootRouteChildren: RootRouteChildren = {
   LegalNoticeRoute: LegalNoticeRoute,
   PatrickkrellRoute: PatrickkrellRoute,
   PrivacyPolicyRoute: PrivacyPolicyRoute,
+  Spring_ccRoute: Spring_ccRoute,
   ApiVisitRoute: ApiVisitRoute,
   DeSlugRoute: DeSlugRoute,
   DeIntroRoute: DeIntroRoute,
