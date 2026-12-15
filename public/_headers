@@ -31,3 +31,10 @@
 
 /spring_cc.html
   X-Robots-Tag: noindex, nofollow
+
+# Gregor Merry Christmas — static HTML, keep out of search.
+/gregor-merrychristmas
+  X-Robots-Tag: noindex, nofollow
+
+/gregor-merrychristmas.html
+  X-Robots-Tag: noindex, nofollow

@@ -74,6 +74,7 @@ export const RESERVED_SLUGS = new Set([
   "considerit",
   "flight",
   "foerdermittel-insights",
+  "gregor-merrychristmas",
   "intro",
   "spring_cc",
   "patrickkrell",

@@ -14,6 +14,7 @@ import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
 import { Route as PatrickkrellRouteImport } from './routes/patrickkrell'
 import { Route as LegalNoticeRouteImport } from './routes/legal-notice'
 import { Route as IntroRouteImport } from './routes/intro'
+import { Route as GregorMerrychristmasRouteImport } from './routes/gregor-merrychristmas'
 import { Route as FoerdermittelInsightsRouteImport } from './routes/foerdermittel-insights'
 import { Route as FlightRouteImport } from './routes/flight'
 import { Route as ConsideritRouteImport } from './routes/considerit'
@@ -57,6 +58,11 @@ const LegalNoticeRoute = LegalNoticeRouteImport.update({
 const IntroRoute = IntroRouteImport.update({
   id: '/intro',
   path: '/intro',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GregorMerrychristmasRoute = GregorMerrychristmasRouteImport.update({
+  id: '/gregor-merrychristmas',
+  path: '/gregor-merrychristmas',
   getParentRoute: () => rootRouteImport,
 } as any)
 const FoerdermittelInsightsRoute = FoerdermittelInsightsRouteImport.update({
@@ -162,6 +168,7 @@ export interface FileRoutesByFullPath {
   '/considerit': typeof ConsideritRoute
   '/flight': typeof FlightRoute
   '/foerdermittel-insights': typeof FoerdermittelInsightsRoute
+  '/gregor-merrychristmas': typeof GregorMerrychristmasRoute
   '/intro': typeof IntroRoute
   '/legal-notice': typeof LegalNoticeRoute
   '/patrickkrell': typeof PatrickkrellRoute
@@ -187,6 +194,7 @@ export interface FileRoutesByTo {
   '/considerit': typeof ConsideritRoute
   '/flight': typeof FlightRoute
   '/foerdermittel-insights': typeof FoerdermittelInsightsRoute
+  '/gregor-merrychristmas': typeof GregorMerrychristmasRoute
   '/intro': typeof IntroRoute
   '/legal-notice': typeof LegalNoticeRoute
   '/patrickkrell': typeof PatrickkrellRoute
@@ -214,6 +222,7 @@ export interface FileRoutesById {
   '/considerit': typeof ConsideritRoute
   '/flight': typeof FlightRoute
   '/foerdermittel-insights': typeof FoerdermittelInsightsRoute
+  '/gregor-merrychristmas': typeof GregorMerrychristmasRoute
   '/intro': typeof IntroRoute
   '/legal-notice': typeof LegalNoticeRoute
   '/patrickkrell': typeof PatrickkrellRoute
@@ -242,6 +251,7 @@ export interface FileRouteTypes {
     | '/considerit'
     | '/flight'
     | '/foerdermittel-insights'
+    | '/gregor-merrychristmas'
     | '/intro'
     | '/legal-notice'
     | '/patrickkrell'
@@ -267,6 +277,7 @@ export interface FileRouteTypes {
     | '/considerit'
     | '/flight'
     | '/foerdermittel-insights'
+    | '/gregor-merrychristmas'
     | '/intro'
     | '/legal-notice'
     | '/patrickkrell'
@@ -293,6 +304,7 @@ export interface FileRouteTypes {
     | '/considerit'
     | '/flight'
     | '/foerdermittel-insights'
+    | '/gregor-merrychristmas'
     | '/intro'
     | '/legal-notice'
     | '/patrickkrell'
@@ -320,6 +332,7 @@ export interface RootRouteChildren {
   ConsideritRoute: typeof ConsideritRoute
   FlightRoute: typeof FlightRoute
   FoerdermittelInsightsRoute: typeof FoerdermittelInsightsRoute
+  GregorMerrychristmasRoute: typeof GregorMerrychristmasRoute
   IntroRoute: typeof IntroRoute
   LegalNoticeRoute: typeof LegalNoticeRoute
   PatrickkrellRoute: typeof PatrickkrellRoute
@@ -366,6 +379,13 @@ declare module '@tanstack/react-router' {
       path: '/intro'
       fullPath: '/intro'
       preLoaderRoute: typeof IntroRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/gregor-merrychristmas': {
+      id: '/gregor-merrychristmas'
+      path: '/gregor-merrychristmas'
+      fullPath: '/gregor-merrychristmas'
+      preLoaderRoute: typeof GregorMerrychristmasRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/foerdermittel-insights': {
@@ -539,6 +559,7 @@ const rootRouteChildren: RootRouteChildren = {
   ConsideritRoute: ConsideritRoute,
   FlightRoute: FlightRoute,
   FoerdermittelInsightsRoute: FoerdermittelInsightsRoute,
+  GregorMerrychristmasRoute: GregorMerrychristmasRoute,
   IntroRoute: IntroRoute,
   LegalNoticeRoute: LegalNoticeRoute,
   PatrickkrellRoute: PatrickkrellRoute,
